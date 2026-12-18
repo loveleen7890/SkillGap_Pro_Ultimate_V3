@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2>Practice questions</h2><p class="text-muted">Choose an answer and check the explanation. Questions are starter practice, not a guarantee of interview coverage.</p>
+{% if not premium %}<div class="alert alert-info">Free plan: 4 starter questions. Premium demo: full question bank.</div>{% endif %}
+{% for q in questions %}<div class="card p-3 mb-3"><span class="badge bg-primary align-self-start">{{ q[0] }}</span><h5 class="mt-2">{{ loop.index }}. {{ q[1] }}</h5>
+{% for option in q[2] %}<div class="form-check"><input class="form-check-input" type="radio" name="q{{ loop.index0 }}" id="q{{ loop.index0 }}o{{ loop.index }}" value="{{ loop.index0 }}"><label class="form-check-label" for="q{{ loop.index0 }}o{{ loop.index }}">{{ option }}</label></div>{% endfor %}
+<details class="mt-2"><summary>Show answer and explanation</summary><p class="mt-2 mb-0"><strong>Answer:</strong> {{ q[2][q[3]] }}<br>{{ q[4] }}</p></details></div>{% endfor %}
+{% endblock %}

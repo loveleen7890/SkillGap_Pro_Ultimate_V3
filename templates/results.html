@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2>Skill gap results</h2><p class="text-muted">Gap = required level − current level (minimum 0).</p>
+{% if gaps %}<div class="table-responsive"><table class="table table-bordered align-middle"><tr><th>Role</th><th>Skill</th><th>Current</th><th>Required</th><th>Gap</th><th>Priority</th></tr>
+{% for g in gaps %}<tr><td>{{ g.role }}</td><td>{{ g.skill }}</td><td>{{ g.current }}/5</td><td>{{ g.required }}/5</td><td>{{ g.gap }}</td><td>{% if g.gap >= 2 %}<span class="badge bg-danger">High</span>{% elif g.gap == 1 %}<span class="badge bg-warning text-dark">Medium</span>{% else %}<span class="badge bg-success">On track</span>{% endif %}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="alert alert-info">No assessments yet. Start by assessing a skill.</div>{% endif %}
+<a class="btn btn-primary" href="{{ url_for('assessment') }}">Add assessment</a>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><div><h2>Skill gap report</h2><p class="text-muted mb-0">A summary of your latest recorded level for each assessed skill.</p></div><div class="d-flex gap-2 flex-wrap">
+<a class="btn btn-primary" href="{{ url_for('report_pdf') }}"><i class="bi bi-file-earmark-pdf"></i> Download PDF</a>
+<a class="btn btn-outline-primary" href="{{ url_for('report_csv') }}">Download CSV</a>
+</div></div>
+{% if rows %}<div class="row g-3 my-3"><div class="col-lg-6"><div class="card p-3"><h5>Current vs required levels</h5><canvas id="levelsChart"></canvas></div></div><div class="col-lg-6"><div class="card p-3"><h5>Skill gap size</h5><canvas id="gapChart"></canvas></div></div></div>
+<div class="card p-3"><h5>Detailed results</h5><div class="table-responsive"><table class="table table-striped"><tr><th>Skill</th><th>Current</th><th>Required</th><th>Gap</th></tr>{% for r in rows %}<tr><td>{{ r.skill }}</td><td>{{ r.current_level }}/5</td><td>{{ r.required }}/5</td><td>{{ [r.gap,0]|max }}</td></tr>{% endfor %}</table></div></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>
+const labels={{ labels|tojson }}, current={{ current|tojson }}, required={{ required|tojson }}, gaps={{ gaps|tojson }};
+new Chart(document.getElementById('levelsChart'),{type:'bar',data:{labels,datasets:[{label:'Current',data:current},{label:'Required',data:required}]},options:{responsive:true,scales:{y:{beginAtZero:true,max:5}}}});
+new Chart(document.getElementById('gapChart'),{type:'doughnut',data:{labels,datasets:[{label:'Gap',data:gaps}]},options:{responsive:true}});
+</script>{% else %}<div class="alert alert-info mt-3">Complete at least one skill assessment to generate your report.</div>{% endif %}{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h2>Activity history</h2><p class="text-muted">Your previous skill assessments and resume analyses.</p>
+<div class="card p-3 mb-4"><h4>Skill assessments</h4>
+{% if assessments %}<div class="table-responsive"><table class="table table-striped"><tr><th>Date</th><th>Role</th><th>Skill</th><th>Current</th><th>Required</th></tr>
+{% for a in assessments %}<tr><td>{{ a.created_at[:10] }}</td><td>{{ a.role }}</td><td>{{ a.skill }}</td><td>{{ a.current_level }}/5</td><td>{{ a.required_level }}/5</td></tr>{% endfor %}</table></div>{% else %}<p>No assessment history yet.</p>{% endif %}</div>
+<div class="card p-3"><h4>CV analysis history</h4>
+{% if resumes %}<div class="table-responsive"><table class="table table-striped"><tr><th>Date</th><th>File</th><th>Matched skills</th><th>Skills to develop</th></tr>
+{% for r in resumes %}<tr><td>{{ r.created_at[:10] }}</td><td>{{ r.filename }}</td><td>{{ r.matched_skills or 'None detected' }}</td><td>{{ r.missing_skills or 'None' }}</td></tr>{% endfor %}</table></div>{% else %}<p>No CV analyses yet.</p>{% endif %}</div>{% endblock %}

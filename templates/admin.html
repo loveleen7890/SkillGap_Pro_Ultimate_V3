@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h2>Administrator dashboard</h2><p class="text-muted">Restricted to accounts with the administrator role.</p>
+<div class="row g-3 mb-4"><div class="col-md-6"><div class="stat"><small>Total assessments</small><h2>{{ assessment_count }}</h2></div></div><div class="col-md-6"><div class="stat"><small>CV analyses</small><h2>{{ resume_count }}</h2></div></div></div>
+<div class="card p-3"><h4>User management</h4><div class="table-responsive"><table class="table table-striped align-middle"><tr><th>Name</th><th>Email</th><th>Role</th><th>Plan</th><th>Update plan</th></tr>
+{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ u.plan }}</td><td><form method="post" action="{{ url_for('admin_set_plan',user_id=u.id) }}" class="d-flex gap-2"><select class="form-select form-select-sm" name="plan"><option {% if u.plan=='Free' %}selected{% endif %}>Free</option><option {% if u.plan=='Premium' %}selected{% endif %}>Premium</option></select><button class="btn btn-sm btn-primary">Save</button></form></td></tr>{% endfor %}</table></div></div>{% endblock %}

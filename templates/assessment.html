@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<div class="card p-4"><h2>Skill assessment</h2><p class="text-muted">Rate your current level from 1 (Beginner) to 5 (Expert).</p>
+<form method="post"><label class="form-label">Target job role</label><select class="form-select mb-3" name="role" required>{% for role in roles %}<option>{{ role }}</option>{% endfor %}</select>
+<label class="form-label">Skill to assess</label><select class="form-select mb-3" name="skill" required>{% for skill in skills %}<option>{{ skill }}</option>{% endfor %}</select>
+<label class="form-label">Your current level</label><select class="form-select mb-3" name="level">{% for i in range(1,6) %}<option value="{{ i }}">{{ i }} — {{ ['Beginner','Basic','Intermediate','Advanced','Expert'][i-1] }}</option>{% endfor %}</select>
+<button class="btn btn-primary">Save assessment</button></form></div>{% endblock %}

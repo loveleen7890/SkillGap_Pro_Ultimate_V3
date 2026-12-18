@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<div class="card p-4"><h2>Resume / CV analyser</h2>
+<p class="text-muted">Upload a PDF, DOCX or TXT resume (maximum 5 MB). Choose the role you are targeting.</p>
+<form method="post" enctype="multipart/form-data"><label class="form-label">Target job role</label><select class="form-select mb-3" name="role">{% for role in roles %}<option>{{ role }}</option>{% endfor %}</select>
+<label class="form-label">Resume file</label><input class="form-control mb-3" type="file" name="resume" accept=".pdf,.docx,.txt" required>
+<button class="btn btn-primary">Analyse resume</button></form></div>
+{% if result %}<div class="card p-4 mt-4"><h3>Analysis for {{ result.role }}</h3>
+<div class="row"><div class="col-md-6"><h5 class="text-success">Matched skills ({{ result.matched|length }})</h5>{% for s in result.matched %}<span class="badge bg-success me-1 mb-2">{{ s }}</span>{% else %}<p>None detected yet.</p>{% endfor %}</div>
+<div class="col-md-6"><h5 class="text-danger">Skills to develop ({{ result.missing|length }})</h5>{% for s in result.missing %}<span class="badge bg-secondary me-1 mb-2">{{ s }}</span>{% else %}<p>All listed role skills were detected.</p>{% endfor %}</div></div>
+<p class="small text-muted mt-3">This is a keyword-based learning aid, not a hiring score. Add equivalent terms and project evidence to your CV where accurate.</p></div>{% endif %}
+{% endblock %}
